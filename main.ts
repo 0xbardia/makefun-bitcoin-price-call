@@ -5,21 +5,21 @@
 // (14:00 UTC) on 5 December 2026 to /output/entry.txt.
 // No network, no secrets, no input files: the forecast text is fixed.
 //
-// Price basis (checked 2026-12-04 ~01:47 UTC): BTC ~$53,000, down ~10-11%
-// in 24h after the NSA post-quantum warning crash to a $50,730 low
-// (lowest since 2024), then a bounce off that low. Daily RSI 19,
-// realized price $52,884, $55,500 is the November floor / reclaim level.
-// Call: the oversold bounce extends toward that floor by the target hour.
+// Price basis (re-checked 2026-12-04 ~14:56 UTC, CoinGecko): BTC ~$51,409,
+// -2.6% in 24h. The bounce off the $50,730 crash low failed at ~$54,800
+// and faded; price now sits BELOW the $52,884 realized price and below
+// the v1 $52,000 void level, so the $55,400 call is void on its own terms.
+// Call: at most a partial reclaim toward $53,000 by the target hour;
+// losing the $50,730 crash low voids the call.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
-  "BTC/USD $55,400 at 21:00 WIB (14:00 UTC) on 5 December 2026. " +
-  "The NSA quantum-warning crash to $50,730, on $2.6B liquidations, " +
-  "left RSI at 19 with price above the $52,884 realized price, so the " +
-  "oversold bounce targets the $55,500 November floor. " +
-  "Losing $52,000 voids the call.";
+  "BTC/USD $53,000 at 21:00 WIB (14:00 UTC) on 5 December 2026. " +
+  "The bounce off the $50,730 crash low failed at ~$54,800 and faded; " +
+  "price now sits below the $52,884 realized price, so at most a partial " +
+  "reclaim is on the table. Losing $50,730 voids the call.";
 
 // The gate: /output/entry.txt must be UTF-8 text of 1 to 280 characters,
 // not only whitespace. Fail loudly here rather than shipping a bad entry.
